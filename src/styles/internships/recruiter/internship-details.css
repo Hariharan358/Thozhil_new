@@ -1,0 +1,451 @@
+/* Internship Details Page Styling - Matching Reference Design */
+
+.details-page-container {
+    padding: 2.5rem;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+}
+
+.details-page-header {
+    margin-bottom: 2rem;
+}
+
+.details-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+    letter-spacing: -0.025em;
+}
+
+.details-subtitle {
+    font-size: 1rem;
+    color: #94a3b8;
+    margin: 0.5rem 0 0 0;
+    font-weight: 500;
+}
+
+/* 1. Main Detail Card (Header Section) */
+.details-main-card {
+    background: white;
+    border-radius: 1.5rem;
+    /* ~24px */
+    padding: 2.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    border: 1px solid #f1f5f9;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* Header Row: Title, Company, Status */
+.detail-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.detail-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detail-title-group h2 {
+    font-size: 1.875rem;
+    /* ~30px */
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.detail-company-info {
+    font-size: 1rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: fit-content;
+}
+
+.status-badge.active {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.status-badge.active::before {
+    content: "●";
+    font-size: 0.6rem;
+    /* Using text bullet instead of CSS shape for easier vertical align */
+}
+
+/* Attributes Grid */
+.detail-attributes-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.attribute-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.attribute-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.attribute-value {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+}
+
+/* Attribute Icons styling */
+.attribute-icon-wrapper {
+    /* No specific wrapper needed if using font icons directly colored */
+    font-size: 1.25rem;
+}
+
+.icon-location {
+    color: #3b82f6;
+}
+
+/* Blue */
+.icon-type {
+    color: #a855f7;
+}
+
+/* Purple */
+.icon-domain {
+    color: #ec4899;
+}
+
+/* Pink/Red */
+.icon-duration {
+    color: #f59e0b;
+}
+
+/* Orange */
+.icon-openings {
+    color: #10b981;
+}
+
+/* Green */
+.icon-stipend {
+    color: #22c55e;
+}
+
+/* Green */
+
+
+/* 2. Stats Grid */
+.details-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-metric-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid #f1f5f9;
+    /* Subtle border */
+    /* No shadow in screenshot, looks flat/clean */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.stat-metric-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.stat-metric-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.stat-metric-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1;
+}
+
+.stat-metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-metric-icon .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* Stat Icon Colors */
+.icon-bg-blue {
+    background-color: #eff6ff;
+    color: #3b82f6;
+}
+
+.icon-bg-purple {
+    background-color: #faf5ff;
+    color: #a855f7;
+}
+
+.icon-bg-orange {
+    background-color: #fff7ed;
+    color: #f97316;
+}
+
+.icon-bg-green {
+    background-color: #f0fdf4;
+    color: #22c55e;
+}
+
+
+/* 3. Section Cards (Description, Skills, Responsibilities) */
+.detail-section-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    border: 1px solid #f1f5f9;
+    margin-bottom: 2rem;
+}
+
+.details-section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.details-section-header h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.section-icon-blue {
+    color: #3b82f6;
+    font-size: 24px;
+}
+
+.description-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #475569;
+}
+
+.description-text p {
+    margin-bottom: 1.25rem;
+}
+
+.description-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* 4. Bottom Grid Layout */
+.details-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Equal width columns in screenshot look */
+    gap: 1.5rem;
+    align-items: start;
+    /* Align tops */
+}
+
+/* Skills Column */
+.skills-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.sub-header-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    margin-top: 0.5rem;
+}
+
+.skills-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.skill-tag {
+    padding: 0.5rem 1rem;
+    background-color: #eff6ff;
+    color: #3b82f6;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Responsibilities List */
+.responsibility-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.responsibility-number {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #94a3b8;
+    min-width: 1.5rem;
+    text-align: right;
+}
+
+.responsibility-content {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+/* 5. Footer Actions */
+.detail-footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+    /* In screenshot, buttons seem to be part of the card or floating. 
+       "Close Internship", "View Applicants", "Edit Internship"
+       They look like independent buttons at the bottom right.
+    */
+    position: fixed;
+    bottom: 2rem;
+    right: 3rem;
+    z-index: 100;
+    background: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    /* Pill shape container */
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f1f5f9;
+}
+
+.btn-detail {
+    padding: 0.6rem 1.25rem;
+    border-radius: 9999px;
+    /* Pill buttons */
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-close-int {
+    background: white;
+    border: 1px solid #fee2e2;
+    color: #ef4444;
+}
+
+.btn-close-int:hover {
+    background: #fef2f2;
+}
+
+.btn-view-apps {
+    background: white;
+    border: 1px solid #bfdbfe;
+    color: #3b82f6;
+}
+
+.btn-view-apps:hover {
+    background: #eff6ff;
+}
+
+.btn-edit-int {
+    background: #3b82f6;
+    border: 1px solid #3b82f6;
+    color: white;
+}
+
+.btn-edit-int:hover {
+    background: #2563eb;
+}
+
+
+/* Media Queries */
+@media (max-width: 1280px) {
+    .detail-attributes-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .details-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .detail-attributes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .details-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-header-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .detail-footer-actions {
+        position: static;
+        flex-direction: column;
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    .btn-detail {
+        justify-content: center;
+    }
+}

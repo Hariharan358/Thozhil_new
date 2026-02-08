@@ -1,0 +1,340 @@
+/* Internship Applications View Styling - Exact Match */
+
+.apps-page-container {
+    padding: 2.5rem;
+    background-color: #ffffff;
+    /* Page bg seems white in screenshot main area, but sidebar has bg. Usually dashboard content has bg. Screenshot shows white card on white bg? */
+    min-height: 100vh;
+}
+
+.apps-page-header {
+    margin-bottom: 2rem;
+}
+
+.apps-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.025em;
+}
+
+.apps-subtitle {
+    font-size: 1rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+/* Filters Bar */
+.apps-filters-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1.5rem;
+}
+
+.apps-search-wrapper {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+}
+
+.apps-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 1.25rem;
+}
+
+.apps-search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 9999px;
+    /* Rounded pill search */
+    font-size: 0.9rem;
+    color: #374151;
+    transition: all 0.2s;
+}
+
+.apps-search-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.apps-filters-right {
+    display: flex;
+    gap: 1rem;
+}
+
+.apps-filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 9999px;
+    /* Rounded pill filters */
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.apps-filter-btn span {
+    font-weight: 600;
+    color: #111827;
+}
+
+.dropdown-arrow,
+.sort-icon {
+    font-size: 1.25rem;
+    color: #6b7280;
+}
+
+/* Table */
+.apps-table-container {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    /* very subtle */
+    overflow: hidden;
+}
+
+.apps-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.apps-table th {
+    text-align: left;
+    padding: 1rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    /* Light gray header */
+}
+
+.apps-table td {
+    padding: 1.25rem 1.5rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.apps-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Columns */
+.student-profile-cell {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.student-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.student-info-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.student-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.125rem;
+}
+
+.student-name-text {
+    font-weight: 600;
+    color: #111827;
+    font-size: 0.95rem;
+}
+
+.ai-badge {
+    background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%);
+    color: #7c3aed;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid #e0e7ff;
+}
+
+.ai-icon {
+    font-size: 0.75rem;
+}
+
+.student-email-text {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+.college-info-col,
+.applied-date-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.college-name-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.college-degree-text,
+.year-text {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+.date-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    /* Pill */
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-badge.shortlisted {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.status-badge.under-review {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-badge.applied {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-badge.rejected {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.interview-date {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    color: #4b5563;
+    margin-top: 0.25rem;
+}
+
+.bullet {
+    color: #3b82f6;
+    font-size: 1rem;
+    line-height: 0;
+}
+
+/* Actions */
+.actions-col {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.action-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-icon-btn:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.btn-view-details {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    background-color: #3b82f6;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-view-details:hover {
+    background-color: #2563eb;
+}
+
+/* Footer */
+.apps-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.showing-text {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.pagination-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.page-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+.page-btn:hover {
+    background-color: #f9fafb;
+    color: #111827;
+}

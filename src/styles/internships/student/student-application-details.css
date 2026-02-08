@@ -1,0 +1,325 @@
+/* Student Application Details Page */
+.student-app-details-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Breadcrumbs */
+.student-app-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
+.breadcrumb-link {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumb-link:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb-separator {
+    color: #9ca3af;
+}
+
+.breadcrumb-current {
+    color: #9ca3af;
+}
+
+/* Back Button */
+.student-back-button {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    background: none;
+    border: none;
+    color: #6b7280;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    margin-bottom: 2rem;
+    transition: color 0.2s;
+}
+
+.student-back-button:hover {
+    color: #111827;
+}
+
+.student-back-button .material-symbols-outlined {
+    font-size: 1.25rem;
+}
+
+/* Main Card */
+.student-app-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+/* Status Badge */
+.student-status-badge-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+}
+
+.student-status-badge {
+    padding: 0.375rem 1rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.student-status-badge.status-pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.student-status-badge.status-interview {
+    background: #e9d5ff;
+    color: #7c3aed;
+}
+
+.student-status-badge.status-accepted {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.student-status-badge.status-rejected {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Company Logo */
+.student-company-logo {
+    width: 120px;
+    height: 120px;
+    background: #ef4444;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 auto 1.5rem;
+}
+
+/* Title and Info */
+.student-app-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+.student-app-role {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #3b82f6;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.student-app-company {
+    font-size: 0.9375rem;
+    color: #6b7280;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Meta Information */
+.student-app-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 2rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.meta-item .material-symbols-outlined {
+    font-size: 1.125rem;
+    color: #9ca3af;
+}
+
+/* Information Sections */
+.student-info-section {
+    margin-bottom: 2rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.info-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.info-value {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Materials Section */
+.student-materials-section {
+    margin-bottom: 1.5rem;
+}
+
+.material-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    margin-top: 0.5rem;
+    color: #111827;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.material-link:hover {
+    color: #3b82f6;
+}
+
+.material-link .material-symbols-outlined {
+    font-size: 1.25rem;
+}
+
+/* Cover Letter Section */
+.student-cover-section {
+    margin-bottom: 1.5rem;
+}
+
+.cover-text {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: #4b5563;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* Feedback Section */
+.student-feedback-section {
+    margin-bottom: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.feedback-text {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: #111827;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Action Buttons */
+.student-app-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+}
+
+.btn-back-to-post {
+    width: 100%;
+    height: 3rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-back-to-post:hover {
+    background: #2563eb;
+}
+
+.btn-withdraw {
+    width: 100%;
+    height: 3rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background 0.2s;
+}
+
+.btn-withdraw:hover {
+    background: #2563eb;
+}
+
+.btn-withdraw:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-withdraw .material-symbols-outlined {
+    font-size: 1.25rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .student-app-details-container {
+        padding: 1rem;
+    }
+
+    .student-app-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .student-app-meta {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: center;
+    }
+}

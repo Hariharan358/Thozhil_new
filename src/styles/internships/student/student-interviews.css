@@ -1,0 +1,300 @@
+/* Student Interviews Page */
+
+.interviews-container {
+    padding: 2.5rem;
+    max-width: 1200px;
+}
+
+.interviews-header {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.025em;
+}
+
+.page-subtitle {
+    font-size: 1rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.btn-history {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-history:hover {
+    background-color: #f8fafc;
+    color: #3b82f6;
+    border-color: #cbd5e1;
+}
+
+.btn-history span {
+    font-size: 1.125rem;
+}
+
+/* Notification Banner */
+.interview-notification-banner {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    /* Rounded like pill sort of */
+    color: white;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.2);
+    display: flex;
+    align-items: center;
+}
+
+/* Filters */
+.interviews-filters-bar {
+    display: flex;
+    justify-content: flex-end;
+    /* Aligned to right as per screenshot */
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-chip span:first-of-type {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.filter-chip:hover {
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+}
+
+/* Grid */
+.interviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+
+.interview-card {
+    background: white;
+    border-radius: 1.25rem;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.role-company {
+    flex: 1;
+    padding-right: 1rem;
+}
+
+.role-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.4;
+}
+
+.company-name {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Badges */
+.interview-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.interview-badge.scheduled {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.interview-badge.completed {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.interview-badge.cancelled {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Card Body Info */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.info-icon {
+    color: #64748b;
+    font-size: 1.125rem;
+    width: 20px;
+    /* fixed width for alignment */
+    text-align: center;
+}
+
+/* Card Footer Buttons */
+.card-footer {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+}
+
+.btn-join {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    /* Pill button styling matching screenshot */
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-join:hover {
+    background-color: #2563eb;
+}
+
+.btn-details {
+    padding: 0.75rem 1.5rem;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-details:hover {
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+.btn-details.full-width {
+    flex: 1;
+    width: 100%;
+}
+
+.btn-icon {
+    font-size: 1.125rem;
+}
+
+/* Empty State */
+.interviews-empty-state {
+    border: 2px dashed #e2e8f0;
+    border-radius: 1.5rem;
+    padding: 4rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f8fafc;
+}
+
+.empty-img-placeholder {
+    width: 150px;
+    height: 150px;
+    background-color: #e2e8f0;
+    /* Placeholder for illustration */
+    margin-bottom: 2rem;
+    border-radius: 1rem;
+}
+
+.interviews-empty-state h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.interviews-empty-state p {
+    color: #64748b;
+    max-width: 400px;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.btn-browse-internships {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #3b82f6;
+    /* Blue button */
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: pointer;
+}
