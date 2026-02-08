@@ -1,23 +1,57 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import StudentSidebar from '@/components/dashboard/student/DashboardSidebar';
 import '@/styles/dashboard/student-dashboard.css';
 import '@/styles/internships/student/student-offer-letter.css';
 
+interface OfferData {
+    company: string;
+    role: string;
+    logo: string;
+    type: string;
+    stipend: string;
+    duration: string;
+    joiningDate: string;
+    status: string;
+}
+
 export default function StudentOfferLetterPage() {
     const navigate = useNavigate();
+    const [offer, setOffer] = useState<OfferData | null>(null);
+    const [loading, setLoading] = useState(true);
 
-    // 🎯 MOCK DATA
-    const mockOffer = {
-        company: 'DesignHive Pvt. Ltd.',
-        role: 'UI/UX Design Intern',
-        logo: 'https://ui-avatars.com/api/?name=DesignHive&background=f1f5f9&color=64748b&size=128', // Placeholder logo
-        type: 'Remote',
-        stipend: '₹15,000 /month',
-        duration: '3 Months',
-        joiningDate: '24th July, 2024',
-        status: 'Selected'
-    };
+    useEffect(() => {
+        fetch('/data/student/offer-letter.json')
+            .then(res => res.json())
+            .then(data => {
+                setOffer(data);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error('Failed to load offer letter', err);
+                setLoading(false);
+            });
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="student-dashboard">
+                <main className="dashboard-main flex items-center justify-center h-full">
+                    Loading offer...
+                </main>
+            </div>
+        );
+    }
+
+    if (!offer) {
+        return (
+            <div className="student-dashboard">
+                <main className="dashboard-main flex items-center justify-center h-full">
+                    No offer found.
+                </main>
+            </div>
+        );
+    }
 
     return (
         <div className="student-dashboard">
@@ -26,76 +60,56 @@ export default function StudentOfferLetterPage() {
 
                 <main className="dashboard-main">
                     <div className="dashboard-content">
-
-                        <div className="offer-letter-container">
+                        <div className="offer-page-container">
 
                             {/* Header */}
                             <div className="offer-header">
-                                <div className="offer-title-row">
-                                    <h1 className="offer-page-title">Offer Letter</h1>
-                                    <span className="material-symbols-outlined verified-icon">check_circle</span>
-                                </div>
-                                <p className="offer-page-subtitle">Congratulations! You have been selected for the internship.</p>
+                                <h1 className="offer-page-title">Offer Letter</h1>
+                                <p className="offer-page-subtitle">Congratulations! View and download your offer letter below.</p>
                             </div>
 
-                            {/* Offer Card */}
+                            {/* Card */}
                             <div className="offer-card">
-
-                                {/* Company Header */}
-                                <div className="offer-card-header">
-                                    <div className="offer-company-logo">
-                                        <span className="material-symbols-outlined logo-icon">apartment</span>
+                                <div className="offer-card-top">
+                                    <div className="company-info-col">
+                                        <img src={offer.logo} alt={offer.company} className="company-logo-lg" />
+                                        <div>
+                                            <h2 className="company-name-lg">{offer.company}</h2>
+                                            <p className="role-title-lg">{offer.role}</p>
+                                        </div>
                                     </div>
-                                    <div className="offer-company-info">
-                                        <h2 className="offer-company-name">{mockOffer.company}</h2>
-                                        <p className="offer-role-name">{mockOffer.role}</p>
+                                    <div className="status-badge-selected">
+                                        <span className="material-symbols-outlined">check_circle</span>
+                                        {offer.status}
                                     </div>
                                 </div>
 
-                                {/* Details Grid */}
                                 <div className="offer-details-grid">
                                     <div className="offer-detail-item">
-                                        <span className="offer-label">Internship Type</span>
-                                        <span className="offer-value">{mockOffer.type}</span>
+                                        <span className="detail-label">Internship Type</span>
+                                        <span className="detail-value">{offer.type}</span>
                                     </div>
                                     <div className="offer-detail-item">
-                                        <span className="offer-label">Stipend</span>
-                                        <span className="offer-value">{mockOffer.stipend}</span>
+                                        <span className="detail-label">Stipend</span>
+                                        <span className="detail-value">{offer.stipend}</span>
                                     </div>
                                     <div className="offer-detail-item">
-                                        <span className="offer-label">Duration</span>
-                                        <span className="offer-value">{mockOffer.duration}</span>
+                                        <span className="detail-label">Duration</span>
+                                        <span className="detail-value">{offer.duration}</span>
                                     </div>
                                     <div className="offer-detail-item">
-                                        <span className="offer-label">Joining Date</span>
-                                        <span className="offer-value">{mockOffer.joiningDate}</span>
+                                        <span className="detail-label">Joining Date</span>
+                                        <span className="detail-value">{offer.joiningDate}</span>
                                     </div>
                                 </div>
 
-                                <div className="offer-divider"></div>
-
-                                {/* Status */}
-                                <div className="offer-status-section">
-                                    <span className="offer-label mb-2 block">Offer Status</span>
-                                    <span className="offer-status-badge">
-                                        <span className="status-dot"></span>
-                                        {mockOffer.status}
-                                    </span>
-                                </div>
-                            </div>
-
-                            {/* Actions */}
-                            <div className="offer-actions">
-                                <button className="btn-download-offer">
-                                    Download Offer Letter (PDF)
-                                </button>
-
-                                <div className="secondary-actions">
-                                    <button className="btn-text" onClick={() => navigate('/dashboard/student/applications')}>
-                                        View Applications
+                                <div className="offer-actions">
+                                    <button className="btn-download-offer">
+                                        <span className="material-symbols-outlined">download</span>
+                                        Download Offer Letter (PDF)
                                     </button>
-                                    <button className="btn-text" onClick={() => navigate('/dashboard/student')}>
-                                        Back to Dashboard
+                                    <button className="btn-secondary-action">
+                                        View Company Profile
                                     </button>
                                 </div>
                             </div>

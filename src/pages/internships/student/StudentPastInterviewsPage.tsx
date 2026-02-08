@@ -1,51 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import StudentSidebar from '@/components/dashboard/student/DashboardSidebar';
 import '@/styles/dashboard/student-dashboard.css';
 import '@/styles/internships/student/student-past-interviews.css';
 
-// 🎯 MOCK DATA
-const HISTORY_DATA = [
-    {
-        id: '1',
-        role: 'Software Engineer Intern',
-        company: 'Tech Solutions Inc.',
-        date: '15 Oct 2023, 10:30 AM',
-        status: 'Selected'
-    },
-    {
-        id: '2',
-        role: 'Product Manager Intern',
-        company: 'Innovate Corp.',
-        date: '12 Oct 2023, 02:00 PM',
-        status: 'Rejected'
-    },
-    {
-        id: '3',
-        role: 'UX Designer Intern',
-        company: 'Creative Minds LLC',
-        date: '10 Oct 2023, 11:00 AM',
-        status: 'Pending'
-    },
-    {
-        id: '4',
-        role: 'Data Analyst Intern',
-        company: 'Data Insights Co.',
-        date: '08 Oct 2023, 03:00 PM',
-        status: 'Awaiting Evaluation'
-    },
-    {
-        id: '5',
-        role: 'Marketing Intern',
-        company: 'Growth Hackers',
-        date: '05 Oct 2023, 09:00 AM',
-        status: 'No Show'
-    }
-];
+interface HistoryItem {
+    id: string;
+    role: string;
+    company: string;
+    date: string;
+    status: string;
+}
 
 export default function StudentPastInterviewsPage() {
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState('');
+    const [historyData, setHistoryData] = useState<HistoryItem[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetch('/data/student/history.json')
+            .then(res => res.json())
+            .then(data => {
+                setHistoryData(data);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error('Failed to load history', err);
+                setLoading(false);
+            });
+    }, []);
 
     const getStatusClass = (status: string) => {
         switch (status) {
@@ -57,6 +41,26 @@ export default function StudentPastInterviewsPage() {
             default: return 'hist-badge';
         }
     };
+
+    const filteredData = historyData.filter(item =>
+        item.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.company.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    if (loading) {
+        return (
+            <div className="student-dashboard">
+                <div className="dashboard-container">
+                    <StudentSidebar />
+                    <main className="dashboard-main">
+                        <div className="dashboard-content flex items-center justify-center">
+                            Loading history...
+                        </div>
+                    </main>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="student-dashboard">
@@ -97,27 +101,31 @@ export default function StudentPastInterviewsPage() {
 
                             {/* List */}
                             <div className="hist-list">
-                                {HISTORY_DATA.map(item => (
-                                    <div key={item.id} className="hist-card">
-                                        <div className="hist-info-col">
-                                            <h3 className="hist-role">{item.role}</h3>
-                                            <p className="hist-company">{item.company}</p>
-                                            <div className="hist-date-row">
-                                                <span className="material-symbols-outlined icon-xs">calendar_month</span>
-                                                {item.date}
+                                {filteredData.length > 0 ? (
+                                    filteredData.map(item => (
+                                        <div key={item.id} className="hist-card">
+                                            <div className="hist-info-col">
+                                                <h3 className="hist-role">{item.role}</h3>
+                                                <p className="hist-company">{item.company}</p>
+                                                <div className="hist-date-row">
+                                                    <span className="material-symbols-outlined icon-xs">calendar_month</span>
+                                                    {item.date}
+                                                </div>
+                                            </div>
+
+                                            <div className="hist-actions-col">
+                                                <span className={getStatusClass(item.status)}>
+                                                    {item.status}
+                                                </span>
+                                                <button className="hist-btn-details" onClick={() => navigate(`/dashboard/student/interviews/${item.id}`)}>
+                                                    View Details
+                                                </button>
                                             </div>
                                         </div>
-
-                                        <div className="hist-actions-col">
-                                            <span className={getStatusClass(item.status)}>
-                                                {item.status}
-                                            </span>
-                                            <button className="hist-btn-details" onClick={() => navigate(`/dashboard/student/interviews/${item.id}`)}>
-                                                View Details
-                                            </button>
-                                        </div>
-                                    </div>
-                                ))}
+                                    ))
+                                ) : (
+                                    <div className="p-4 text-center text-gray-500">No interviews found found matching criteria.</div>
+                                )}
                             </div>
 
                         </div>

@@ -1,0 +1,16 @@
+{
+    "company": "Stripe",
+    "role": "Product Designer",
+    "status": "Scheduled",
+    "dateTime": "15 Mar 2024, 10:30 AM",
+    "mode": "Online: Google Meet",
+    "meetingLink": "https://meet.google.com/xyz-abc-pqr",
+    "interviewer": "Jane Doe",
+    "designation": "Lead Product Designer",
+    "instructions": [
+        "Ensure a stable internet connection for a smooth video call.",
+        "Test your microphone and camera beforehand.",
+        "Choose a quiet, well-lit space free from distractions.",
+        "Have your portfolio link and resume ready to share if needed."
+    ]
+}

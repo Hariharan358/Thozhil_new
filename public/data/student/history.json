@@ -1,0 +1,37 @@
+[
+    {
+        "id": "1",
+        "role": "Software Engineer Intern",
+        "company": "Tech Solutions Inc.",
+        "date": "15 Oct 2023, 10:30 AM",
+        "status": "Selected"
+    },
+    {
+        "id": "2",
+        "role": "Product Manager Intern",
+        "company": "Innovate Corp.",
+        "date": "12 Oct 2023, 02:00 PM",
+        "status": "Rejected"
+    },
+    {
+        "id": "3",
+        "role": "UX Designer Intern",
+        "company": "Creative Minds LLC",
+        "date": "10 Oct 2023, 11:00 AM",
+        "status": "Pending"
+    },
+    {
+        "id": "4",
+        "role": "Data Analyst Intern",
+        "company": "Data Insights Co.",
+        "date": "08 Oct 2023, 03:00 PM",
+        "status": "Awaiting Evaluation"
+    },
+    {
+        "id": "5",
+        "role": "Marketing Intern",
+        "company": "Growth Hackers",
+        "date": "05 Oct 2023, 09:00 AM",
+        "status": "No Show"
+    }
+]

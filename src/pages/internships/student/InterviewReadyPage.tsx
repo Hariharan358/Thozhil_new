@@ -1,17 +1,49 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import '@/styles/internships/student/interview-ready.css';
+
+interface InterviewReadyData {
+    role: string;
+    company: string;
+    date: string;
+    platform: string;
+}
 
 export default function InterviewReadyPage() {
     const navigate = useNavigate();
+    const { id } = useParams<{ id: string }>();
+    const [interview, setInterview] = useState<InterviewReadyData | null>(null);
+    const [loading, setLoading] = useState(true);
 
-    // 🎯 MOCK DATA
-    const mockInterview = {
-        role: 'UI/UX Designer Internship',
-        company: 'Pixel Dynamics Pvt. Ltd',
-        date: 'Dec 25, 2024, 10:30 AM PST',
-        platform: 'Google Meet'
-    };
+    useEffect(() => {
+        // Mock fetch - ignores ID for now
+        fetch('/data/student/interview-ready.json')
+            .then(res => res.json())
+            .then(data => {
+                setInterview(data);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error('Failed to load interview', err);
+                setLoading(false);
+            });
+    }, [id]);
+
+    if (loading) {
+        return (
+            <div className="interview-ready-container flex items-center justify-center" style={{ minHeight: '100vh', background: '#fff' }}>
+                <p>Loading session...</p>
+            </div>
+        );
+    }
+
+    if (!interview) {
+        return (
+            <div className="interview-ready-container flex items-center justify-center" style={{ minHeight: '100vh', background: '#fff' }}>
+                <p>Interview session not found.</p>
+            </div>
+        );
+    }
 
     return (
         <div className="interview-ready-container">
@@ -32,7 +64,7 @@ export default function InterviewReadyPage() {
                             <span className="material-symbols-outlined ready-icon">work</span>
                             <div className="ready-text-col">
                                 <span className="ready-label">Interview role:</span>
-                                <span className="ready-value">{mockInterview.role}</span>
+                                <span className="ready-value">{interview.role}</span>
                             </div>
                         </div>
 
@@ -41,7 +73,7 @@ export default function InterviewReadyPage() {
                             <span className="material-symbols-outlined ready-icon">apartment</span>
                             <div className="ready-text-col">
                                 <span className="ready-label">Company name:</span>
-                                <span className="ready-value">{mockInterview.company}</span>
+                                <span className="ready-value">{interview.company}</span>
                             </div>
                         </div>
 
@@ -50,7 +82,7 @@ export default function InterviewReadyPage() {
                             <span className="material-symbols-outlined ready-icon">calendar_month</span>
                             <div className="ready-text-col">
                                 <span className="ready-label">Date & Time:</span>
-                                <span className="ready-value">{mockInterview.date}</span>
+                                <span className="ready-value">{interview.date}</span>
                             </div>
                         </div>
 
@@ -59,7 +91,7 @@ export default function InterviewReadyPage() {
                             <span className="material-symbols-outlined ready-icon">videocam</span>
                             <div className="ready-text-col">
                                 <span className="ready-label">Platform:</span>
-                                <span className="ready-value">{mockInterview.platform}</span>
+                                <span className="ready-value">{interview.platform}</span>
                             </div>
                         </div>
                     </div>

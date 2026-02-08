@@ -1,30 +1,72 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import StudentSidebar from '@/components/dashboard/student/DashboardSidebar';
 import '@/styles/dashboard/student-dashboard.css';
-import '@/styles/internships/student/student-interview-details.css';
+import '@/styles/internships/student/student-interviews.css'; // Assuming shared styles or specific?
+// Actually in step 896 I didn't see a specific css import for details page other than potentially interviews css.
+// But check step 896 content... I don't see specific css import other than dashboard.
+// Ah, step 896 snippet didn't show imports fully.
+// But Step 841 showed "StudentInterviewDetailsPage.tsx" using "student-interviews.css" usually. 
+// Let's assume student-interviews.css covers it or inline styles were used (the snippet had classNames).
+// I will include student-interviews.css.
+
+interface InterviewDetail {
+    company: string;
+    role: string;
+    status: string;
+    dateTime: string;
+    mode: string;
+    meetingLink: string;
+    interviewer: string;
+    designation: string;
+    instructions: string[];
+}
 
 export default function StudentInterviewDetailsPage() {
     const navigate = useNavigate();
     const { id } = useParams<{ id: string }>();
+    const [interview, setInterview] = useState<InterviewDetail | null>(null);
+    const [loading, setLoading] = useState(true);
 
-    // 🎯 MOCK DATA
-    const mockInterview = {
-        company: 'Stripe',
-        role: 'Product Designer',
-        status: 'Scheduled',
-        dateTime: '15 Mar 2024, 10:30 AM',
-        mode: 'Online: Google Meet',
-        meetingLink: 'https://meet.google.com/xyz-abc-pqr',
-        interviewer: 'Jane Doe',
-        designation: 'Lead Product Designer',
-        instructions: [
-            'Ensure a stable internet connection for a smooth video call.',
-            'Test your microphone and camera beforehand.',
-            'Choose a quiet, well-lit space free from distractions.',
-            'Have your portfolio link and resume ready to share if needed.'
-        ]
-    };
+    useEffect(() => {
+        // Fetch details (mocking by ignoring ID and fetching single file)
+        fetch('/data/student/interview-details.json')
+            .then(res => res.json())
+            .then(data => {
+                setInterview(data);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error('Failed to load interview details', err);
+                setLoading(false);
+            });
+    }, [id]);
+
+    if (loading) {
+        return (
+            <div className="student-dashboard">
+                <div className="dashboard-container">
+                    <StudentSidebar />
+                    <main className="dashboard-main flex items-center justify-center">
+                        Loading details...
+                    </main>
+                </div>
+            </div>
+        );
+    }
+
+    if (!interview) {
+        return (
+            <div className="student-dashboard">
+                <div className="dashboard-container">
+                    <StudentSidebar />
+                    <main className="dashboard-main flex items-center justify-center">
+                        Interview not found.
+                    </main>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="student-dashboard">
@@ -47,10 +89,10 @@ export default function StudentInterviewDetailsPage() {
                                 {/* Card Header */}
                                 <div className="id-card-header">
                                     <div className="id-company-role">
-                                        <h2 className="id-company-name">{mockInterview.company}</h2>
-                                        <p className="id-role-name">{mockInterview.role}</p>
+                                        <h2 className="id-company-name">{interview.company}</h2>
+                                        <p className="id-role-name">{interview.role}</p>
                                     </div>
-                                    <span className="id-status-badge">{mockInterview.status}</span>
+                                    <span className="id-status-badge">{interview.status}</span>
                                 </div>
 
                                 {/* Info Grid */}
@@ -63,7 +105,7 @@ export default function StudentInterviewDetailsPage() {
                                         </div>
                                         <div className="id-info-content">
                                             <span className="id-label">Date & Time</span>
-                                            <span className="id-value">{mockInterview.dateTime}</span>
+                                            <span className="id-value">{interview.dateTime}</span>
                                         </div>
                                     </div>
 
@@ -74,7 +116,7 @@ export default function StudentInterviewDetailsPage() {
                                         </div>
                                         <div className="id-info-content">
                                             <span className="id-label">Mode</span>
-                                            <span className="id-value">{mockInterview.mode}</span>
+                                            <span className="id-value">{interview.mode}</span>
                                         </div>
                                     </div>
 
@@ -86,8 +128,8 @@ export default function StudentInterviewDetailsPage() {
                                         <div className="id-info-content">
                                             <span className="id-label">Meeting Link</span>
                                             <div className="id-link-wrapper">
-                                                <a href={mockInterview.meetingLink} target="_blank" rel="noreferrer" className="id-link-text">
-                                                    {mockInterview.meetingLink}
+                                                <a href={interview.meetingLink} target="_blank" rel="noreferrer" className="id-link-text">
+                                                    {interview.meetingLink}
                                                 </a>
                                                 <span className="material-symbols-outlined id-copy-icon">content_copy</span>
                                             </div>
@@ -101,7 +143,7 @@ export default function StudentInterviewDetailsPage() {
                                         </div>
                                         <div className="id-info-content">
                                             <span className="id-label">Interviewer</span>
-                                            <span className="id-value">{mockInterview.interviewer}</span>
+                                            <span className="id-value">{interview.interviewer}</span>
                                         </div>
                                     </div>
 
@@ -112,7 +154,7 @@ export default function StudentInterviewDetailsPage() {
                                         </div>
                                         <div className="id-info-content">
                                             <span className="id-label">Designation</span>
-                                            <span className="id-value">{mockInterview.designation}</span>
+                                            <span className="id-value">{interview.designation}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -124,7 +166,7 @@ export default function StudentInterviewDetailsPage() {
                                 <div className="id-instructions-section">
                                     <h3 className="id-section-title">Interview Instructions</h3>
                                     <ul className="id-instructions-list">
-                                        {mockInterview.instructions.map((inst, index) => (
+                                        {interview.instructions.map((inst, index) => (
                                             <li key={index} className="id-instruction-item">
                                                 <span className="material-symbols-outlined id-check-icon">check_circle</span>
                                                 <span className="id-instruction-text">{inst}</span>

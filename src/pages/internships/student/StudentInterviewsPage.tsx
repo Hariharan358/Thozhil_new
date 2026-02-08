@@ -1,49 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import StudentSidebar from '@/components/dashboard/student/DashboardSidebar';
 import '@/styles/dashboard/student-dashboard.css';
 import '@/styles/internships/student/student-interviews.css';
 
-// 🎯 MOCK DATA
-const MOCK_INTERVIEWS = [
-    {
-        id: '1',
-        role: 'Product Design Intern',
-        company: 'Innovate Inc.',
-        status: 'Scheduled',
-        type: 'Online Interview',
-        date: 'Oct 26, 2024',
-        time: '2:00 PM',
-        platform: 'Zoom Meeting',
-        link: 'https://zoom.us/j/123456'
-    },
-    {
-        id: '2',
-        role: 'Frontend Developer Intern',
-        company: 'Tech Solutions Ltd.',
-        status: 'Completed',
-        type: 'Offline Interview',
-        date: 'Oct 22, 2024',
-        time: '11:00 AM',
-        platform: 'Google Meet',
-        link: null
-    },
-    {
-        id: '3',
-        role: 'Data Analyst Intern',
-        company: 'Data Insights Corp.',
-        status: 'Cancelled',
-        type: 'Online Interview',
-        date: 'Oct 20, 2024',
-        time: '4:00 PM',
-        platform: 'MS Teams',
-        link: null
-    }
-];
+interface Interview {
+    id: string;
+    role: string;
+    company: string;
+    status: string;
+    type: string;
+    date: string;
+    time: string;
+    platform: string;
+    link: string | null;
+}
 
 export default function StudentInterviewsPage() {
     const navigate = useNavigate();
-    const [interviews] = useState(MOCK_INTERVIEWS);
+    const [interviews, setInterviews] = useState<Interview[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        // Simulate API delay
+        setTimeout(() => {
+            fetch('/data/student/upcoming-interviews.json')
+                .then(res => res.json())
+                .then(data => {
+                    setInterviews(data);
+                    setIsLoading(false);
+                })
+                .catch(err => {
+                    console.error('Error loading interviews:', err);
+                    setIsLoading(false);
+                });
+        }, 500);
+    }, []);
 
     const getStatusClass = (status: string) => {
         switch (status) {
@@ -53,6 +45,21 @@ export default function StudentInterviewsPage() {
             default: return 'interview-badge';
         }
     };
+
+    if (isLoading) {
+        return (
+            <div className="student-dashboard">
+                <div className="dashboard-container">
+                    <StudentSidebar />
+                    <main className="dashboard-main">
+                        <div className="dashboard-content flex items-center justify-center h-full">
+                            <p>Loading interviews...</p>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="student-dashboard">
@@ -77,7 +84,7 @@ export default function StudentInterviewsPage() {
 
                             {/* Notification Banner */}
                             <div className="interview-notification-banner">
-                                You have 3 upcoming interviews. Good luck!
+                                You have {interviews.filter(i => i.status === 'Scheduled').length} upcoming interviews. Good luck!
                             </div>
 
                             {/* Filters */}

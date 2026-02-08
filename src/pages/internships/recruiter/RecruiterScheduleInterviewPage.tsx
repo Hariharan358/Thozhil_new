@@ -1,28 +1,50 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import RecruiterSidebar from '@/components/dashboard/recruiter/RecruiterSidebar'; // Adjust path if needed
-import '@/styles/dashboard/recruiter-dashboard.css'; // For layout
+import RecruiterSidebar from '@/components/dashboard/recruiter/RecruiterSidebar';
+import '@/styles/dashboard/recruiter-dashboard.css';
 import '@/styles/internships/recruiter/recruiter-schedule-interview.css';
+
+interface ApplicantData {
+    name: string;
+    avatar: string;
+    status: string;
+    role: string;
+    company: string;
+}
 
 export default function RecruiterScheduleInterviewPage() {
     const navigate = useNavigate();
-    const [selectedDate, setSelectedDate] = React.useState<number>(5);
+    const [selectedDate, setSelectedDate] = useState<number>(5);
+    const [applicant, setApplicant] = useState<ApplicantData | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     const handleDateClick = (day: number) => {
         setSelectedDate(day);
     };
 
-    // 🎯 MOCK DATA
-    const mockApplicant = {
-        name: 'Sundar',
-        avatar: 'https://ui-avatars.com/api/?name=Sundar&background=0D8ABC&color=fff',
-        status: 'Shortlisted',
-        role: 'Frontend Intern',
-        company: 'Thozhil Company'
-    };
+    useEffect(() => {
+        fetch('/data/recruiter/applicant.json')
+            .then(res => res.json())
+            .then(data => {
+                setApplicant(data);
+                setIsLoading(false);
+            })
+            .catch(err => {
+                console.error('Failed to load applicant data', err);
+                setIsLoading(false);
+            });
+    }, []);
 
     // Calendar Grid Mock
     const days = Array.from({ length: 31 }, (_, i) => i + 1);
+
+    if (isLoading) {
+        return <div className="p-8 text-center">Loading...</div>;
+    }
+
+    if (!applicant) {
+        return <div className="p-8 text-center">Failed to load applicant data.</div>;
+    }
 
     return (
         <div className="recruiter-dashboard-container">
@@ -43,13 +65,13 @@ export default function RecruiterScheduleInterviewPage() {
                         {/* Applicant Header */}
                         <div className="applicant-header">
                             <div className="applicant-info">
-                                <img src={mockApplicant.avatar} alt={mockApplicant.name} className="applicant-avatar" />
+                                <img src={applicant.avatar} alt={applicant.name} className="applicant-avatar" />
                                 <div className="applicant-details">
                                     <div className="applicant-name-row">
-                                        <h3 className="applicant-name">{mockApplicant.name}</h3>
-                                        <span className="badge-shortlisted">{mockApplicant.status}</span>
+                                        <h3 className="applicant-name">{applicant.name}</h3>
+                                        <span className="badge-shortlisted">{applicant.status}</span>
                                     </div>
-                                    <p className="applicant-role">{mockApplicant.role} • {mockApplicant.company}</p>
+                                    <p className="applicant-role">{applicant.role} • {applicant.company}</p>
                                 </div>
                             </div>
                             <div className="header-actions">
@@ -81,13 +103,7 @@ export default function RecruiterScheduleInterviewPage() {
                                         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => (
                                             <div key={d} className="cal-day-name">{d}</div>
                                         ))}
-                                        {/* Mock Empty slots for start of month */}
-                                        {/* Assuming Oct 1st is Sunday for mock match with screenshot where 5th is Thursday? No, screenshot 5th is Sunday/Monday?
-                                           Screenshot: 5 is blue circle. Column is 1st col (S).
-                                           So 1st must be Wednesday? No.
-                                           If 5 is selected and is S (Sunday).
-                                        */}
-                                        <div className="cal-date empty"></div>
+
                                         <div className="cal-date empty"></div>
                                         <div className="cal-date empty"></div>
                                         <div className="cal-date empty"></div>
@@ -112,14 +128,14 @@ export default function RecruiterScheduleInterviewPage() {
                                     <div className="form-group">
                                         <label className="section-label">Start Time</label>
                                         <div className="input-wrapper">
-                                            <span className="material-symbols-outlined">schedule</span>
+                                            <span className="material-symbols-outlined input-icon">schedule</span>
                                             <input type="text" className="form-input" defaultValue="10:00 AM" />
                                         </div>
                                     </div>
                                     <div className="form-group">
                                         <label className="section-label">End Time</label>
                                         <div className="input-wrapper">
-                                            <span className="material-symbols-outlined">schedule</span>
+                                            <span className="material-symbols-outlined input-icon">schedule</span>
                                             <input type="text" className="form-input" defaultValue="11:00 AM" />
                                         </div>
                                     </div>
@@ -143,7 +159,7 @@ export default function RecruiterScheduleInterviewPage() {
                                 <div className="form-group">
                                     <label className="section-label">Meeting Link</label>
                                     <div className="input-wrapper">
-                                        <span className="material-symbols-outlined">link</span>
+                                        <span className="material-symbols-outlined input-icon">link</span>
                                         <input type="text" className="form-input" placeholder="Paste meeting URL here..." />
                                     </div>
                                 </div>
