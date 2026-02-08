@@ -128,14 +128,14 @@ export default function RecruiterScheduleInterviewPage() {
                                     <div className="form-group">
                                         <label className="section-label">Start Time</label>
                                         <div className="input-wrapper">
-                                            <span className="material-symbols-outlined input-icon">schedule</span>
+                                            <span className="material-symbols-outlined">schedule</span>
                                             <input type="text" className="form-input" defaultValue="10:00 AM" />
                                         </div>
                                     </div>
                                     <div className="form-group">
                                         <label className="section-label">End Time</label>
                                         <div className="input-wrapper">
-                                            <span className="material-symbols-outlined input-icon">schedule</span>
+                                            <span className="material-symbols-outlined">schedule</span>
                                             <input type="text" className="form-input" defaultValue="11:00 AM" />
                                         </div>
                                     </div>

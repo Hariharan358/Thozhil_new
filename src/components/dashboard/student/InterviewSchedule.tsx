@@ -16,7 +16,7 @@ const InterviewSchedule: React.FC<InterviewScheduleProps> = ({ interviews }) => 
 
             {nextInterview ? (
                 <>
-                    <div className="interview-details">
+                    <div className="stat-card-list">
                         {/* [VISUAL STATE]: Details View. Card showing next interview info. */}
                         <p className="interview-title">{nextInterview.position}</p>
                         <p className="interview-company">{nextInterview.company}</p>
@@ -25,7 +25,7 @@ const InterviewSchedule: React.FC<InterviewScheduleProps> = ({ interviews }) => 
                         </p>
                     </div>
                     {/* [VISUAL STATE]: Primary Action. Button to join the meeting. */}
-                    <button className="btn btn-primary">
+                    <button className="btn btn-primary btn-sm mt-auto">
                         <span>Join Meeting</span>
                     </button>
                 </>
@@ -37,8 +37,8 @@ const InterviewSchedule: React.FC<InterviewScheduleProps> = ({ interviews }) => 
                     <p className="empty-interview-text">
                         No interviews scheduled yet. Keep applying!
                     </p>
-                    <button className="btn btn-outline-primary btn-sm" onClick={() => navigate('/dashboard/student/internships')}>
-                        Find Internships
+                    <button className="btn btn-primary btn-sm mt-auto" onClick={() => navigate('/dashboard/student/internships')}>
+                        <span>Find Internships</span>
                     </button>
                 </div>
             )}

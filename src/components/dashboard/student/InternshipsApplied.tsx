@@ -77,10 +77,10 @@ const InternshipsApplied: React.FC<InternshipsAppliedProps> = ({ applications, s
                             </div>
                             <p className="empty-text">No applications yet. Start your journey today!</p>
                             <button
-                                className="btn btn-primary btn-sm btn-auto mt-1"
+                                className="btn btn-primary btn-sm mt-auto"
                                 onClick={() => navigate('/dashboard/student/internships')}
                             >
-                                <span>Find Internships</span>
+                                <span>Find Internship</span>
                             </button>
                         </>
                     )}

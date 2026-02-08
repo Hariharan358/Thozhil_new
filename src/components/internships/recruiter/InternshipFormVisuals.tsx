@@ -86,6 +86,18 @@ export const InternshipFormVisuals: React.FC<InternshipFormVisualsProps> = ({
                                 required
                             />
                         </div>
+                        <div className="int-form-group full-width">
+                            <label className="int-form-label">Location</label>
+                            <input
+                                type="text"
+                                name="city"
+                                className="int-form-input"
+                                placeholder="e.g. Chennai"
+                                value={formData.title}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
 
                         {/* Domain */}
                         <div className="int-form-group">
@@ -106,21 +118,7 @@ export const InternshipFormVisuals: React.FC<InternshipFormVisualsProps> = ({
                         </div>
 
                         {/* Location */}
-                        <div className="int-form-group">
-                            <label className="int-form-label">Location</label>
-                            <div className="int-input-icon-wrapper search-icon">
-                                <span className="material-symbols-outlined">search</span>
-                                <input
-                                    type="text"
-                                    name="city"
-                                    className="int-form-input"
-                                    placeholder="Search city (e.g. Chennai)"
-                                    value={formData.city}
-                                    onChange={handleChange}
-                                    required={formData.internshipType !== 'REMOTE'}
-                                />
-                            </div>
-                        </div>
+                        
 
                         {/* Internship Type - Full Width to match flow or maybe constrained if needed */}
                         <div className="int-form-group full-width">

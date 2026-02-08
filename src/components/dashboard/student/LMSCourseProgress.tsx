@@ -50,7 +50,7 @@ const LMSCourseProgress: React.FC<LMSCourseProgressProps> = ({
                 <p className="progress-label">{courseName}</p>
             </div>
             {/* [VISUAL STATE]: Primary Action. Button to continue learning. */}
-            <button className="btn btn-primary mt-auto" onClick={handleContinueLearning}>
+            <button className="btn btn-primary btn-sm mt-auto" onClick={handleContinueLearning}>
                 <span>Continue Learning</span>
             </button>
         </div>

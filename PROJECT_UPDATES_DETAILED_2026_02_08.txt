@@ -1,0 +1,40 @@
+# Major Architectural Changes Report - February 7-8, 2026
+
+This report highlights the key structural and architectural improvements made to the codebase, focusing on maintainability, data separation, and scalability.
+
+## 1. Data Layer Abstraction & Folder Structure
+**Change:** Decoupled data from presentation logic.
+- **Before:** Components contained hardcoded arrays of mock data (mixed concerns).
+- **After:** Data is now centralized in a structured JSON file system within `public/data/`.
+- **New Structure:**
+  ```
+  public/
+    ├── data/
+        ├── recruiter/
+        │   └── applicant.json          # Applicant data for scheduling
+        └── student/
+            ├── history.json            # Past interview records
+            ├── interview-details.json  # Specific interview metadata
+            ├── interview-ready.json    # Lobby/Session data
+            ├── offer-letter.json       # Offer details
+            └── upcoming-interviews.json # Scheduled list
+  ```
+- **Impact:** This simulates a real REST API architecture, allowing frontend components to use `fetch` and handle loading/error states, making future backend integration seamless.
+
+## 2. Component Architecture & Reusability
+**Change:** Modularized complex workflows into dedicated page components.
+- **Workflow Encapsulation:** instead of bloated parent components, distinct phases of the interview process were split into separate, focused pages:
+  - `RecruiterScheduleInterviewPage`: Dedicated entirely to the scheduling form and logic.
+  - `InterviewReadyPage`: A standalone "lobby" component for the pre-meeting experience.
+  - `StudentOfferLetterPage`: A specialized view for offer acceptance.
+- **Reusable Patterns:**
+  - **Dashboard Layout:** All new pages strictly adhere to the `StudentSidebar` / `dashboard-container` / `dashboard-main` layout pattern, ensuring UI consistency.
+  - **Data Fetching Hooks:** Implemented consistent `useEffect` + `fetch` patterns across all pages for data retrieval.
+
+## 3. Centralized Route Management
+**Change:** Expanded the routing architecture to support deep-linking for interview workflows.
+- **File:** `src/routes/DashboardRoutes.tsx`
+- **Update:** Registered nested routes to handle specific interview states:
+  - `/student/interviews/:id/join` -> Direct link to the interview lobby.
+  - `/recruiter/interviews/schedule` -> Direct link to the scheduling tool.
+- **Impact:** This structure supports better navigation flows and state preservation via URL parameters.
